@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Veille technologique d'Ilyes Ben Ahmed sur les passkeys et la fin des mots de passe."
+    >
+
+    <title>Veille : passkeys et mots de passe — Ilyes Ben Ahmed</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./style.css">
+<script src="./portfolio.js" defer></script>
+</head>
+
+<body class="page-inner page-watch">
+
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <header class="header">
+        <a href="accueil.html" class="logo">
+            IBA<span>.</span>
+        </a>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="accueil.html">Accueil</a>
+            <a href="accueil.html#apropos">À propos</a>
+            <a href="accueil.html#competences">Compétences</a>
+            <a href="tp.html">TP</a>
+            <a href="projet.html">Projets</a>
+            <a href="veille.html" class="active">Veille</a>
+
+            <a href="accueil.html#contact" class="nav-contact">
+                Contact
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="inner-hero">
+            <div class="breadcrumb">
+                <a href="accueil.html">Accueil</a>
+                <span>/</span>
+                <p>Veille technologique</p>
+            </div>
+
+            <p class="section-number">
+                Authentification — Sécurité web
+            </p>
+
+            <h1>
+                Vers la fin des
+                <span>mots de passe.</span>
+            </h1>
+
+            <div class="inner-hero-bottom">
+                <p>
+                    Les passkeys (clés d’accès) peuvent-elles remplacer
+                    durablement les mots de passe et protéger les utilisateurs
+                    contre le phishing ?
+                </p>
+
+                <div class="inner-stat">
+                    <strong>7 Md</strong>
+                    <span>Passkeys dans le monde (FIDO, oct. 2026)</span>
+                </div>
+            </div>
+        </section>
+
+        <nav class="watch-switch" aria-label="Mes veilles technologiques">
+            <a href="veille.html">
+                <span>Veille 01</span>
+                <strong>IA et cybersécurité</strong>
+            </a>
+            <a href="veille2.html" class="active" aria-current="page">
+                <span>Veille 02</span>
+                <strong>Passkeys et mots de passe</strong>
+            </a>
+        </nav>
+
+        <section class="inner-section">
+            <article class="watch-intro-card">
+                <div>
+                    <p class="section-number">Contexte général</p>
+
+                    <h2>
+                        Le mot de passe,
+                        <span>un maillon faible.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Un mot de passe peut être deviné, réutilisé sur plusieurs
+                    sites, volé dans une fuite de données ou donné à un faux
+                    site. Une passkey remplace ce secret partagé par une paire
+                    de clés cryptographiques : l’utilisateur se connecte avec
+                    son empreinte, son visage ou le code de son appareil.
+                </p>
+            </article>
+        </section>
+
+        <section class="inner-section bordered-section">
+            <div class="inner-heading">
+                <div>
+                    <p class="section-number">01 — Fonctionnement</p>
+
+                    <h2>
+                        Une clé privée
+                        <span>qui n’est jamais envoyée.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Les passkeys reposent sur la cryptographie asymétrique et sur WebAuthn, l’API standardisée par le W3C pour les navigateurs.
+                </p>
+            </div>
+
+            <div class="watch-articles">
+                <article class="watch-article">
+                    <span class="watch-article-number">01</span>
+
+                    <div>
+                        <p class="step-label">Inscription</p>
+                        <h3>Création de la paire de clés</h3>
+
+                        <p>
+                            L’appareil génère deux clés. La clé publique est enregistrée par le site ; la clé privée reste protégée sur l’appareil ou dans le gestionnaire d’identifiants de l’utilisateur.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Clé publique</span>
+                            <span>Clé privée</span>
+                            <span>WebAuthn</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="watch-article">
+                    <span class="watch-article-number">02</span>
+
+                    <div>
+                        <p class="step-label">Connexion</p>
+                        <h3>Signature d’un défi</h3>
+
+                        <p>
+                            Le site envoie un défi aléatoire. L’utilisateur déverrouille son appareil, qui signe ce défi avec la clé privée. Le site vérifie ensuite la signature grâce à la clé publique.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Défi</span>
+                            <span>Signature</span>
+                            <span>Vérification</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="watch-article">
+                    <span class="watch-article-number">03</span>
+
+                    <div>
+                        <p class="step-label">Protection</p>
+                        <h3>Une clé liée au bon site</h3>
+
+                        <p>
+                            La passkey est associée au domaine du site. Sur une fausse page hébergée à une autre adresse, elle ne fonctionne pas. Et si la base du site est volée, l’attaquant n’y trouve que des clés publiques.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Anti-phishing</span>
+                            <span>Domaine</span>
+                            <span>Fuite de données</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="inner-section bordered-section">
+            <div class="inner-heading">
+                <div>
+                    <p class="section-number">02 — Actualités suivies</p>
+
+                    <h2>
+                        Une adoption
+                        <span>qui s’accélère.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Les événements marquants relevés pendant cette veille, du plus ancien au plus récent.
+                </p>
+            </div>
+
+            <div class="watch-articles">
+                <article class="watch-article">
+                    <span class="watch-article-number">2025</span>
+
+                    <div>
+                        <p class="step-label">Mars — CNIL</p>
+                        <h3>Une recommandation sur l’authentification multifacteur</h3>
+
+                        <p>
+                            La CNIL adopte une recommandation qui aide les organismes à mettre en place l’authentification multifacteur en respectant le RGPD : base légale, minimisation des données et durée de conservation.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>CNIL</span>
+                            <span>MFA</span>
+                            <span>RGPD</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="watch-article">
+                    <span class="watch-article-number">2025</span>
+
+                    <div>
+                        <p class="step-label">Mai — Microsoft</p>
+                        <h3>Des comptes sans mot de passe par défaut</h3>
+
+                        <p>
+                            Les nouveaux comptes personnels Microsoft sont créés sans mot de passe. L’entreprise annonce 98 % de connexions réussies avec une passkey, contre 32 % avec un mot de passe.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Microsoft</span>
+                            <span>Grand public</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="watch-article">
+                    <span class="watch-article-number">2026</span>
+
+                    <div>
+                        <p class="step-label">Août — W3C</p>
+                        <h3>WebAuthn niveau 3 devient un standard</h3>
+
+                        <p>
+                            Le W3C publie la version 3 de Web Authentication en tant que recommandation officielle, le 25 août 2026. C’est l’API utilisée par les développeurs pour intégrer les passkeys à un site.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>W3C</span>
+                            <span>API</span>
+                            <span>Développement web</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="watch-article">
+                    <span class="watch-article-number">2026</span>
+
+                    <div>
+                        <p class="step-label">Octobre — FIDO Alliance</p>
+                        <h3>7 milliards de passkeys</h3>
+
+                        <p>
+                            La FIDO Alliance estime à 7 milliards le nombre de passkeys utilisées, contre 5 milliards en mai. Chez les 15 grands services étudiés, plus d’un tiers des connexions réussies passent par une passkey.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>FIDO Alliance</span>
+                            <span>Passkey Index</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="inner-section bordered-section">
+            <div class="inner-heading">
+                <div>
+                    <p class="section-number">03 — Limites</p>
+
+                    <h2>
+                        Une solution solide,
+                        <span>mais pas parfaite.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Les attaquants visent surtout ce qui entoure la passkey : méthodes de secours, récupération de compte et cloud.
+                </p>
+            </div>
+
+            <div class="watch-dual-grid">
+                <article class="watch-topic-card">
+                    <div class="tp-icon">DG</div>
+
+                    <p class="step-label">Attaque par downgrade</p>
+                    <h3>Forcer une méthode plus faible</h3>
+
+                    <p>
+                        Des chercheurs de Proofpoint ont montré qu’un faux site peut se faire passer pour un navigateur incompatible. Microsoft Entra ID propose alors une autre méthode, comme un code SMS, que l’attaquant intercepte. La passkey n’est pas cassée : elle est contournée.
+                    </p>
+                </article>
+
+                <article class="watch-topic-card">
+                    <div class="tp-icon">SY</div>
+
+                    <p class="step-label">Passkeys synchronisées</p>
+                    <h3>La dépendance au compte cloud</h3>
+
+                    <p>
+                        Une passkey synchronisée est pratique en cas de perte du téléphone, mais sa sécurité dépend du compte Apple, Google ou autre. Une clé physique, dont la passkey ne peut pas être copiée, est plus adaptée aux comptes sensibles.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="inner-section bordered-section">
+            <div class="inner-heading">
+                <div>
+                    <p class="section-number">04 — En entreprise</p>
+
+                    <h2>
+                        Comment préparer
+                        <span>la transition ?</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Les points à prévoir par un service informatique avant de déployer les passkeys.
+                </p>
+            </div>
+
+            <div class="defense-grid">
+                <article>
+                    <span>01</span>
+                    <h3>Commencer par les administrateurs</h3>
+                    <p>
+                        Protéger en priorité les comptes à privilèges, avec des clés de sécurité physiques.
+                    </p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <h3>Réduire les méthodes de secours</h3>
+                    <p>
+                        Limiter le SMS et le mot de passe, qui restent exploitables par phishing.
+                    </p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <h3>Prévoir la perte d’un appareil</h3>
+                    <p>
+                        Enregistrer une deuxième clé et définir une procédure de récupération vérifiée.
+                    </p>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <h3>Accompagner les utilisateurs</h3>
+                    <p>
+                        Expliquer le fonctionnement et rassurer : la biométrie sert à déverrouiller l’appareil, elle n’est pas envoyée au site.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="inner-section bordered-section">
+            <div class="inner-heading">
+                <div>
+                    <p class="section-number">05 — Sources</p>
+
+                    <h2>
+                        Les articles
+                        <span>consultés.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Organismes officiels, standards techniques et presse spécialisée.
+                </p>
+            </div>
+
+            <div class="watch-sources">
+                <a href="https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/" target="_blank" rel="noopener noreferrer">
+                    <span>FIDO Alliance</span>
+                    <strong>7 Billion Passkeys and Counting</strong>
+                    <small>15 octobre 2026 ↗</small>
+                </a>
+
+                <a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener noreferrer">
+                    <span>W3C</span>
+                    <strong>Web Authentication Level 3</strong>
+                    <small>25 août 2026 ↗</small>
+                </a>
+
+                <a href="https://fidoalliance.org/the-state-of-passkeys-2026-global-consumer-and-workforce-report/" target="_blank" rel="noopener noreferrer">
+                    <span>FIDO Alliance</span>
+                    <strong>The State of Passkeys 2026</strong>
+                    <small>7 mai 2026 ↗</small>
+                </a>
+
+                <a href="https://thehackernews.com/2025/10/how-attackers-bypass-synced-passkeys.html" target="_blank" rel="noopener noreferrer">
+                    <span>The Hacker News</span>
+                    <strong>How Attackers Bypass Synced Passkeys</strong>
+                    <small>15 octobre 2025 ↗</small>
+                </a>
+
+                <a href="https://www.it-connect.fr/les-nouveaux-comptes-microsoft-seront-passwordless-adieu-les-mots-de-passe/" target="_blank" rel="noopener noreferrer">
+                    <span>IT-Connect</span>
+                    <strong>Les nouveaux comptes Microsoft seront passwordless</strong>
+                    <small>5 mai 2025 ↗</small>
+                </a>
+
+                <a href="https://kulturegeek.fr/news-331132/microsoft-oblige-lauthentification-passe-nouveaux-comptes" target="_blank" rel="noopener noreferrer">
+                    <span>KultureGeek</span>
+                    <strong>Microsoft oblige l’authentification sans mot de passe</strong>
+                    <small>2 mai 2025 ↗</small>
+                </a>
+
+                <a href="https://www.cnil.fr/fr/recommandation-mfa" target="_blank" rel="noopener noreferrer">
+                    <span>CNIL</span>
+                    <strong>Authentification multifacteur : les recommandations</strong>
+                    <small>1er avril 2025 ↗</small>
+                </a>
+            </div>
+        </section>
+
+        <section class="page-callout">
+            <div>
+                <p class="section-number">Conclusion</p>
+
+                <h2>
+                    Le mot de passe recule,
+                    <span>sans disparaître.</span>
+                </h2>
+
+                <p>
+                    Les passkeys sont plus simples et résistent mieux au
+                    phishing. Mais tant que le mot de passe ou le SMS restent
+                    disponibles en secours, ils restent une porte d’entrée : la
+                    transition doit être progressive et bien encadrée.
+                </p>
+            </div>
+
+            <a href="veille.html" class="button button-primary">
+                Voir ma veille sur l’IA
+                <span aria-hidden="true">↗</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="accueil.html" class="logo">
+            IBA<span>.</span>
+        </a>
+
+        <p>© 2026 Ilyes Ben Ahmed — Veille technologique</p>
+
+        <div class="footer-links">
+            <a href="accueil.html">Accueil</a>
+            <a href="tp.html">TP</a>
+            <a href="projet.html">Projets</a>
+        </div>
+    </footer>
+
+</body>
+</html>
